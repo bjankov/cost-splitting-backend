@@ -34,7 +34,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/refresh",
                                  "/api/auth/logout", "/api/auth/oauth/**",
-                                 "/register.html", "/error", "/actuator/health/**").permitAll()
+                                 "/error", "/actuator/health/**").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)));
         return http.build();
