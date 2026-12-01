@@ -2,9 +2,11 @@ package hr.algebra.costsplittingbackend.auth;
 
 import hr.algebra.costsplittingbackend.auth.dto.AuthResponse;
 import hr.algebra.costsplittingbackend.auth.dto.LoginRequest;
+import hr.algebra.costsplittingbackend.auth.dto.OAuthLoginRequest;
 import hr.algebra.costsplittingbackend.auth.dto.UserResponse;
 import hr.algebra.costsplittingbackend.common.ApiException;
 import hr.algebra.costsplittingbackend.common.IdentifierNormalizer;
+import hr.algebra.costsplittingbackend.user.SocialProvider;
 import hr.algebra.costsplittingbackend.user.User;
 import hr.algebra.costsplittingbackend.user.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -18,15 +20,16 @@ public class AuthService {
     private final PasswordEncoder encoder;
     private final JwtService jwt;
     private final RefreshTokenService refreshTokens;
-    /** Da vrijeme odgovora ne otkriva postoji li korisnik. */
+    private final OAuthService oauth;
     private final String dummyHash;
 
     public AuthService(UserRepository users, PasswordEncoder encoder, JwtService jwt,
-                       RefreshTokenService refreshTokens) {
+                       RefreshTokenService refreshTokens, OAuthService oauth) {
         this.users = users;
         this.encoder = encoder;
         this.jwt = jwt;
         this.refreshTokens = refreshTokens;
+        this.oauth = oauth;
         this.dummyHash = encoder.encode("dummy-password-for-timing");
     }
 
@@ -35,6 +38,14 @@ public class AuthService {
         boolean hasPassword = user != null && user.getPasswordHash() != null;
         boolean matches = encoder.matches(req.password(), hasPassword ? user.getPasswordHash() : dummyHash);
         if (!hasPassword || !matches || !user.isEnabled()) {
+            throw invalidCredentials();
+        }
+        return issueTokens(user);
+    }
+
+    public AuthResponse loginWithOAuth(SocialProvider provider, OAuthLoginRequest req) {
+        User user = oauth.authenticate(provider, req.idToken(), req.fullName());
+        if (!user.isEnabled()) {
             throw invalidCredentials();
         }
         return issueTokens(user);
@@ -51,7 +62,7 @@ public class AuthService {
         refreshTokens.revoke(rawRefreshToken);
     }
 
-    AuthResponse issueTokens(User user) {
+    private AuthResponse issueTokens(User user) {
         return toResponse(user, refreshTokens.issue(user.getId()));
     }
 
@@ -67,7 +78,7 @@ public class AuthService {
                     ? users.findByEmail(IdentifierNormalizer.email(id))
                     : users.findByPhone(IdentifierNormalizer.phone(id))).orElse(null);
         } catch (ApiException invalidPhoneFormat) {
-            return null; // isti odgovor kao za nepostojećeg korisnika
+            return null;
         }
     }
 

@@ -7,3 +7,8 @@ app:
     secret: ${JWT_SECRET}
     access-ttl: PT15M
     refresh-ttl: P30D
+  oauth:
+    google:
+      client-ids: ${GOOGLE_CLIENT_IDS:}   
+    apple:
+      client-id: ${APPLE_CLIENT_ID:}     

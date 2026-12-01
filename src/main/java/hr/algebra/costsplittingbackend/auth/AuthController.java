@@ -3,6 +3,7 @@ package hr.algebra.costsplittingbackend.auth;
 import hr.algebra.costsplittingbackend.auth.dto.*;
 import hr.algebra.costsplittingbackend.common.ApiException;
 import hr.algebra.costsplittingbackend.user.UserRepository;
+import hr.algebra.costsplittingbackend.user.SocialProvider;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -44,6 +45,16 @@ public class AuthController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@Valid @RequestBody RefreshRequest request) {
         auth.logout(request.refreshToken());
+    }
+
+    @PostMapping("/oauth/google")
+    public AuthResponse google(@Valid @RequestBody OAuthLoginRequest request) {
+    return auth.loginWithOAuth(SocialProvider.GOOGLE, request);
+    }
+
+    @PostMapping("/oauth/apple")
+    public AuthResponse apple(@Valid @RequestBody OAuthLoginRequest request) {
+    return auth.loginWithOAuth(SocialProvider.APPLE, request);
     }
 
     @GetMapping("/me")
