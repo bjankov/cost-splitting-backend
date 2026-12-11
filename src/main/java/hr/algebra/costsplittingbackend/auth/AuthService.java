@@ -4,85 +4,62 @@ import hr.algebra.costsplittingbackend.auth.dto.AuthResponse;
 import hr.algebra.costsplittingbackend.auth.dto.LoginRequest;
 import hr.algebra.costsplittingbackend.auth.dto.OAuthLoginRequest;
 import hr.algebra.costsplittingbackend.auth.dto.UserResponse;
-import hr.algebra.costsplittingbackend.common.ApiException;
-import hr.algebra.costsplittingbackend.common.IdentifierNormalizer;
+import hr.algebra.costsplittingbackend.auth.login.LoginFlow;
+import hr.algebra.costsplittingbackend.auth.login.OAuthCredentials;
+import hr.algebra.costsplittingbackend.auth.login.OAuthLoginFlow;
+import hr.algebra.costsplittingbackend.auth.login.PasswordLoginFlow;
 import hr.algebra.costsplittingbackend.user.SocialProvider;
 import hr.algebra.costsplittingbackend.user.User;
 import hr.algebra.costsplittingbackend.user.UserRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+/*
+ * IZMJENA POSTOJEĆE KLASE  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
+ *
+ * ŠTO SE PROMIJENILO: login() i loginWithOAuth() više ne sadrže vlastiti tijek, nego
+ * delegiraju na {@link LoginFlow} (obrazac Template Method): zajednički kostur prijave
+ * (aktivan račun -> izdaj tokene) je u nadklasi, a razlika (lozinka ili ID token providera)
+ * u podklasama PasswordLoginFlow i OAuthLoginFlow.
+ * Preseljeno: findByIdentifier() i dummyHash (u PasswordLoginFlow), invalidCredentials()
+ * (u LoginFlow). refresh() i logout() su nepromijenjeni.
+ *
+ * Javni API klase je isti, pa AuthController i svi testovi rade bez izmjena.
+ */
 @Service
 public class AuthService {
 
     private final UserRepository users;
-    private final PasswordEncoder encoder;
     private final JwtService jwt;
     private final RefreshTokenService refreshTokens;
-    private final OAuthService oauth;
-    private final String dummyHash;
+    private final PasswordLoginFlow passwordLogin;
+    private final OAuthLoginFlow oauthLogin;
 
-    public AuthService(UserRepository users, PasswordEncoder encoder, JwtService jwt,
-                       RefreshTokenService refreshTokens, OAuthService oauth) {
+    public AuthService(UserRepository users, JwtService jwt, RefreshTokenService refreshTokens,
+                       PasswordLoginFlow passwordLogin, OAuthLoginFlow oauthLogin) {
         this.users = users;
-        this.encoder = encoder;
         this.jwt = jwt;
         this.refreshTokens = refreshTokens;
-        this.oauth = oauth;
-        this.dummyHash = encoder.encode("dummy-password-for-timing");
+        this.passwordLogin = passwordLogin;
+        this.oauthLogin = oauthLogin;
     }
 
     public AuthResponse login(LoginRequest req) {
-        User user = findByIdentifier(req.identifier());
-        boolean hasPassword = user != null && user.getPasswordHash() != null;
-        boolean matches = encoder.matches(req.password(), hasPassword ? user.getPasswordHash() : dummyHash);
-        if (!hasPassword || !matches || !user.isEnabled()) {
-            throw invalidCredentials();
-        }
-        return issueTokens(user);
+        return passwordLogin.login(req);
     }
 
     public AuthResponse loginWithOAuth(SocialProvider provider, OAuthLoginRequest req) {
-        User user = oauth.authenticate(provider, req.idToken(), req.fullName());
-        if (!user.isEnabled()) {
-            throw invalidCredentials();
-        }
-        return issueTokens(user);
+        return oauthLogin.login(new OAuthCredentials(provider, req.idToken(), req.fullName()));
     }
 
     public AuthResponse refresh(String rawRefreshToken) {
         RefreshTokenService.Rotated rotated = refreshTokens.rotate(rawRefreshToken);
         User user = users.findById(rotated.userId()).filter(User::isEnabled)
-                .orElseThrow(AuthService::invalidCredentials);
-        return toResponse(user, rotated.refreshToken());
+                .orElseThrow(LoginFlow::invalidCredentials);
+        return new AuthResponse(jwt.createAccessToken(user.getId(), user.getRole()), rotated.refreshToken(),
+                "Bearer", jwt.accessTtlSeconds(), UserResponse.from(user));
     }
 
     public void logout(String rawRefreshToken) {
         refreshTokens.revoke(rawRefreshToken);
-    }
-
-    private AuthResponse issueTokens(User user) {
-        return toResponse(user, refreshTokens.issue(user.getId()));
-    }
-
-    private AuthResponse toResponse(User user, String refreshToken) {
-        return new AuthResponse(jwt.createAccessToken(user.getId(), user.getRole()), refreshToken,
-                "Bearer", jwt.accessTtlSeconds(), UserResponse.from(user));
-    }
-
-    private User findByIdentifier(String identifier) {
-        try {
-            String id = identifier.trim();
-            return (id.contains("@")
-                    ? users.findByEmail(IdentifierNormalizer.email(id))
-                    : users.findByPhone(IdentifierNormalizer.phone(id))).orElse(null);
-        } catch (ApiException invalidPhoneFormat) {
-            return null;
-        }
-    }
-
-    static ApiException invalidCredentials() {
-        return new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Neispravni podaci za prijavu.");
     }
 }
