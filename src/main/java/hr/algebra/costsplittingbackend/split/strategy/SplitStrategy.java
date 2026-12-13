@@ -9,7 +9,25 @@ import hr.algebra.costsplittingbackend.split.model.SplitRequest;
 import java.util.List;
 
 /**
- * Algoritam podjele za jedan {@link SplitMode}.
+ * IZMJENA POSTOJEĆE KLASE
+ *
+ * ======================================================================================
+ * OBRAZAC: Strategy (Behavioral)  -  već implementiran, ovdje samo dokumentiran
+ * ======================================================================================
+ *
+ * PROBLEM: Trošak se može podijeliti na više načina (jednako, po omjeru, po točnim iznosima),
+ *   a novi se mogu dodavati. Jedan veliki if/switch u engineu bi rastao uz svaki novi način.
+ *
+ * ZAŠTO BAŠ STRATEGY: Svaki algoritam živi u svojoj klasi iza zajedničkog sučelja, a engine
+ *   ("Context") bira jednu u TRENUTKU IZVOĐENJA prema {@link SplitMode}. Algoritmi su
+ *   zamjenjivi bez mijenjanja klijenta.
+ *
+ * KAKO RADI: Spring skupi sve @Component implementacije u List<SplitStrategy>,
+ *   {@link SplitEngine} ih složi u EnumMap po mode(), i za svaki zahtjev pozove onu čiji
+ *   mode odgovara zahtjevu.
+ *
+ * ULOGE: Strategy = ovo sučelje | ConcreteStrategy = Equal/Ratio/ExactSplitStrategy |
+ *        Context = SplitEngine
  *
  * SOLID - O: novi način podjele = nova klasa koja implementira ovo sučelje (+ jedna konstanta u SplitMode);
  *            {@link SplitEngine} se ne mijenja.

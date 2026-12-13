@@ -1,69 +1,49 @@
 package hr.algebra.costsplittingbackend.auth;
 
+import hr.algebra.costsplittingbackend.auth.verifier.ProviderIdTokenVerifier;
 import hr.algebra.costsplittingbackend.common.ApiException;
 import hr.algebra.costsplittingbackend.user.SocialProvider;
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
-import org.springframework.security.oauth2.core.OAuth2Error;
-import org.springframework.security.oauth2.core.OAuth2TokenValidator;
-import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
-import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtException;
-import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.stereotype.Component;
 
+/*
+ * IZMJENA POSTOJEĆE KLASE  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
+ *
+ * ŠTO SE PROMIJENILO: ova klasa više NE gradi decodere i nema switch po provideru.
+ * To je preseljeno u podklase {@link ProviderIdTokenVerifier} (obrazac Factory Method).
+ * Ovdje ostaje samo "recepcija": Spring ubrizga SVE verifiere (List<...>), složimo ih
+ * u mapu po SocialProvideru i delegiramo.
+ *
+ * ZAŠTO JE JAVNI API ISTI: OAuthService i OAuthLoginTest (@MockitoBean IdTokenVerifier)
+ * koriste verify(SocialProvider, String), pa se ništa drugo ne mora mijenjati.
+ *
+ * Novi provider = nova podklasa ProviderIdTokenVerifier. Ova klasa se ne dira.
+ */
 @Component
 public class IdTokenVerifier {
 
-    private static final String GOOGLE_JWKS = "https://www.googleapis.com/oauth2/v3/certs";
-    private static final String APPLE_JWKS = "https://appleid.apple.com/auth/keys";
+    private final Map<SocialProvider, ProviderIdTokenVerifier> verifiers;
 
-    private final JwtDecoder google;
-    private final JwtDecoder apple;
-
-    public IdTokenVerifier(OAuthProperties props) {
-        this.google = decoder(GOOGLE_JWKS,
-                Set.of("https://accounts.google.com", "accounts.google.com"),
-                Set.copyOf(props.google().clientIds()));
-        this.apple = decoder(APPLE_JWKS,
-                Set.of("https://appleid.apple.com"),
-                Set.of(props.apple().clientId()));
+    public IdTokenVerifier(List<ProviderIdTokenVerifier> all) {
+        Map<SocialProvider, ProviderIdTokenVerifier> byProvider = new EnumMap<>(SocialProvider.class);
+        for (ProviderIdTokenVerifier v : all) {
+            if (byProvider.put(v.provider(), v) != null) {
+                throw new IllegalStateException("Više verifiera za providera " + v.provider());
+            }
+        }
+        this.verifiers = Collections.unmodifiableMap(byProvider);
     }
 
     public VerifiedIdentity verify(SocialProvider provider, String idToken) {
-        JwtDecoder decoder = switch (provider) {
-            case GOOGLE -> google;
-            case APPLE -> apple;
-        };
-        try {
-            Jwt jwt = decoder.decode(idToken);
-            Object ev = jwt.getClaims().get("email_verified"); // Google: boolean, Apple: "true" ili boolean
-            boolean emailVerified = ev != null && Boolean.parseBoolean(ev.toString());
-            return new VerifiedIdentity(jwt.getSubject(), jwt.getClaimAsString("email"),
-                    emailVerified, jwt.getClaimAsString("name"));
-        } catch (JwtException e) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_ID_TOKEN", "Neispravan ID token.");
+        ProviderIdTokenVerifier verifier = verifiers.get(provider);
+        if (verifier == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "UNSUPPORTED_PROVIDER",
+                    "Provider nije podržan: " + provider);
         }
-    }
-
-    private static JwtDecoder decoder(String jwksUri, Set<String> issuers, Set<String> audiences) {
-        NimbusJwtDecoder decoder = NimbusJwtDecoder.withJwkSetUri(jwksUri).build(); // RS256
-        OAuth2TokenValidator<Jwt> issuerValidator = jwt -> {
-            String iss = jwt.getClaimAsString("iss");
-            return iss != null && issuers.contains(iss) ? OAuth2TokenValidatorResult.success()
-                    : OAuth2TokenValidatorResult.failure(new OAuth2Error("invalid_token", "Neispravan issuer.", null));
-        };
-        OAuth2TokenValidator<Jwt> audienceValidator = jwt -> {
-            List<String> aud = jwt.getAudience();
-            return aud != null && aud.stream().anyMatch(audiences::contains) ? OAuth2TokenValidatorResult.success()
-                    : OAuth2TokenValidatorResult.failure(new OAuth2Error("invalid_token", "Neispravan audience.", null));
-        };
-        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
-                new JwtTimestampValidator(), issuerValidator, audienceValidator));
-        return decoder;
+        return verifier.verify(idToken);
     }
 }
