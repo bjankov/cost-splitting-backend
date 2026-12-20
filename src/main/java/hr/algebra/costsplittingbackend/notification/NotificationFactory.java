@@ -2,7 +2,7 @@ package hr.algebra.costsplittingbackend.notification;
 
 /*
  * ======================================================================================
- * OBRAZAC: Abstract Factory (Creational)  -  apstraktna tvornica
+ * OBRAZAC: Abstract Factory (Creational)  -  apstraktna tvornica [Developer 4 - Obavijesti]
  * ======================================================================================
  *
  * PROBLEM

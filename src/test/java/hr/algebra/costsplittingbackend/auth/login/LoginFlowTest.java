@@ -16,7 +16,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 /**
- * Template Method: kostur je zajednički za sve načine prijave, a podklasa
+ * Template Method (Developer 1): kostur je zajednički za sve načine prijave, a podklasa
  * daje samo korak authenticate(). Koristi Mockito (dolazi sa spring-boot-starter-test).
  */
 class LoginFlowTest {

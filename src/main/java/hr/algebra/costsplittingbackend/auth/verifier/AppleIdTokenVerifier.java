@@ -7,7 +7,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Factory Method - ConcreteCreator za Apple
+ * OBRAZAC: Factory Method - ConcreteCreator za Apple    [Developer 1 - Auth]
  *
  * Isto kao Google, ali s Appleovim JWKS-om, issuerom i našim Apple client ID-em.
  * Vidi {@link ProviderIdTokenVerifier}.

@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
- * REST API grupa. Sve rute traže JWT (SecurityConfig: anyRequest().authenticated()).
+ * REST API grupa (Developer 3). Sve rute traže JWT (SecurityConfig: anyRequest().authenticated()).
  *
  *  POST /api/groups                  {name}   -> 201 GroupSummary
  *  GET  /api/groups                           -> grupe prijavljenog korisnika

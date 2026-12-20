@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /*
- * IZMJENA POSTOJEĆE KLASE
+ * IZMJENA POSTOJEĆE KLASE (Developer 2 - Split)  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
  *
  * ======================================================================================
  * OBRAZAC: Builder (Creational)

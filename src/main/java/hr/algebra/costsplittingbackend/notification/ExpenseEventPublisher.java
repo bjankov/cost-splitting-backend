@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Observer - SUBJECT (izvor događaja)
+ * OBRAZAC: Observer - SUBJECT (izvor događaja)                   [Developer 4 - Obavijesti]
  *
  * Drži popis promatrača i obavještava ih. Isti oblik kao Narudzba u vježbama: popis
  * pretplatnika + subscribe() / unsubscribe() + metoda koja ih sve pozove (publish()).

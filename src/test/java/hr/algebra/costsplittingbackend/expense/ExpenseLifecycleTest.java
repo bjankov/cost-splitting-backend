@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Composite, State i Prototype - čisti unit testovi s pravim SplitEngineom. */
+/** Composite, State i Prototype (Developer 3) - čisti unit testovi s pravim SplitEngineom. */
 class ExpenseLifecycleTest {
 
     private static final UUID GROUP = new UUID(1, 1);

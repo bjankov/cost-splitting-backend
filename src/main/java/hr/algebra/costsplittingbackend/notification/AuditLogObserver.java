@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Observer - ConcreteObserver #2 (audit)
+ * OBRAZAC: Observer - ConcreteObserver #2 (audit)                [Developer 4 - Obavijesti]
  *
  * Najjednostavniji mogući promatrač: zapisuje događaj u log. Postoji i da pokaže poantu
  * obrasca: dodan je BEZ ikakve izmjene ExpenseServicea ni publishera, samo kao nova

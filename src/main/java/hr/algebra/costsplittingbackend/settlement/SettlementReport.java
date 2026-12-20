@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 /*
- * Odgovor fasade: sve što frontend treba za ekran "Salda" u jednom objektu.
+ * Odgovor fasade (Developer 4): sve što frontend treba za ekran "Salda" u jednom objektu.
  * Imena su ugrađena da frontend ne mora posebno dohvaćati članove.
  */
 public record SettlementReport(List<MemberBalance> balances, List<TransferView> transfers,

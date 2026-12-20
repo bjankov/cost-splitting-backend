@@ -5,7 +5,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 
 /*
  * ======================================================================================
- * OBRAZAC: Adapter (Structural)
+ * OBRAZAC: Adapter (Structural)                                   [Developer 1 - Auth]
  * ======================================================================================
  *
  * PROBLEM

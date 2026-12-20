@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /*
  * ======================================================================================
- * OBRAZAC: Facade (Structural)
+ * OBRAZAC: Facade (Structural)                                   [Developer 4 - Salda]
  * ======================================================================================
  *
  * PROBLEM

@@ -7,7 +7,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 /*
- * Pristup tablici notifications. Koristi ga in-app kanal (insert) i controller
+ * Pristup tablici notifications (Developer 4). Koristi ga in-app kanal (insert) i controller
  * (čitanje i oznaka pročitano). Pri oznaci pročitanim uvjet "AND user_id = :u" sprječava da
  * korisnik mijenja tuđe obavijesti poznavanjem ID-a.
  */

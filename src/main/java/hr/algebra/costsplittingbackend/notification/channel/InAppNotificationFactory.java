@@ -10,7 +10,7 @@ import hr.algebra.costsplittingbackend.notification.Recipient;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Abstract Factory - ConcreteFactory "IN_APP"
+ * OBRAZAC: Abstract Factory - ConcreteFactory "IN_APP"           [Developer 4 - Obavijesti]
  *
  * Proizvodi obitelj za kanal u aplikaciji: kratka rečenica (formatter) koja se sprema u
  * tablicu notifications (sender), a frontend je prikazuje. Vidi {@link NotificationFactory}.

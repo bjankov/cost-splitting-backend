@@ -11,7 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 /*
- * IZMJENA POSTOJEĆE KLASE  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
+ * IZMJENA POSTOJEĆE KLASE (Developer 1 - Auth)  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
  *
  * ŠTO SE PROMIJENILO: ova klasa više NE gradi decodere i nema switch po provideru.
  * To je preseljeno u podklase {@link ProviderIdTokenVerifier} (obrazac Factory Method).

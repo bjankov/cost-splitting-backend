@@ -14,7 +14,7 @@ import hr.algebra.costsplittingbackend.user.UserRepository;
 import org.springframework.stereotype.Service;
 
 /*
- * IZMJENA POSTOJEĆE KLASE  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
+ * IZMJENA POSTOJEĆE KLASE (Developer 1 - Auth)  -  ZAMIJENI CIJELI SADRŽAJ DATOTEKE
  *
  * ŠTO SE PROMIJENILO: login() i loginWithOAuth() više ne sadrže vlastiti tijek, nego
  * delegiraju na {@link LoginFlow} (obrazac Template Method): zajednički kostur prijave

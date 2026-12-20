@@ -7,7 +7,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 /*
- * Pristup bazi za grupe.
+ * Pristup bazi za grupe (Developer 3).
  *
  * ZAŠTO JdbcClient, a ne CrudRepository kao kod User-a: ovdje nema agregata s lazy
  * učitavanjem ni dubokih grafova; upiti su mali i eksplicitni (join grupa-članovi-korisnici),

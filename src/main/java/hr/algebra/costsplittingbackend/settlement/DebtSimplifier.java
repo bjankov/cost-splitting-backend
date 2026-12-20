@@ -9,7 +9,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 /*
- * Podsustav za SettlementFacade: pretvara salda u MALI broj uplata.
+ * Podsustav za SettlementFacade (Developer 4): pretvara salda u MALI broj uplata.
  *
  * ALGORITAM (pohlepni, "greedy"): dok ima nepodmirenih, najveći dužnik plaća najvećem
  * vjerovniku iznos manji od njihova dva salda; ostatak se vraća u red. Svaka uplata

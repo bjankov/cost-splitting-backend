@@ -4,7 +4,7 @@ import hr.algebra.costsplittingbackend.common.Money;
 import hr.algebra.costsplittingbackend.notification.ExpenseEvent;
 
 /*
- * Pomoćna klasa: rečenica o događaju koju dijele formatteri svih kanala.
+ * Pomoćna klasa (Developer 4): rečenica o događaju koju dijele formatteri svih kanala.
  * Svaki kanal je okružuje po svom (email dodaje pozdrav i potpis), ali je sadržaj na jednom mjestu.
  */
 final class Messages {

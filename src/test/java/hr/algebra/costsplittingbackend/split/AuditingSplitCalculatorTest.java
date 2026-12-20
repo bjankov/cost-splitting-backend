@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Decorator: isti rezultat kao omatani calculator + brojanje poziva. */
+/** Decorator (Developer 2): isti rezultat kao omatani calculator + brojanje poziva. */
 class AuditingSplitCalculatorTest {
 
     private static final UUID A = new UUID(0, 1);

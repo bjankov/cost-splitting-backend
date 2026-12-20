@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 /*
- * DTO-ovi troškova. Ulazni zahtjevi imaju Bean Validation; izlazni
+ * DTO-ovi troškova (Developer 3). Ulazni zahtjevi imaju Bean Validation; izlazni
  * {@link ExpenseResponse} je spljošten prikaz domenskog objekta za frontend.
  *
  * BillNode je REKURZIVNI record koji zrcali Composite stablo (obrazac Composite):

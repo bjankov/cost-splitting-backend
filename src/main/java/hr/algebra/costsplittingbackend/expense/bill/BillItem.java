@@ -3,7 +3,7 @@ package hr.algebra.costsplittingbackend.expense.bill;
 import java.util.List;
 
 /*
- * OBRAZAC: Composite - LIST (Leaf)
+ * OBRAZAC: Composite - LIST (Leaf)                                [Developer 3 - Troškovi]
  *
  * Jedna stavka računa (npr. "Margherita", 950 centi, kategorija "Hrana"). List nema djece,
  * pa je children() prazan, a totalCents() je njezin vlastiti iznos. Nepromjenjiva je, pa je

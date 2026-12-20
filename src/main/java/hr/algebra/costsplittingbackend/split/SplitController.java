@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
- * REST ulaz u modul podjele: "kalkulator podjele" bez spremanja u bazu.
+ * REST ulaz u modul podjele (Developer 2 - Split): "kalkulator podjele" bez spremanja u bazu.
  * Služi frontend kalkulatoru i kao živa demonstracija Builder + Decorator + Strategy lanca:
  *
  *   JSON -> SplitRequest.builder() [Builder] -> SplitCalculator (= AuditingSplitCalculator

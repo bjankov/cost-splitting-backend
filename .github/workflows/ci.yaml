@@ -1,11 +1,25 @@
+# CI/CD pipeline backenda (projektni zadatak: "uključite pokretanje testova u sklopu CI/CD pipelinea").
+#
+# Na svaki push na main i svaki pull request:
+#   1. ./gradlew build  = kompilacija + SVI unit i integracijski testovi (Testcontainers koristi Docker koji
+#                         ima GitHub runner) + JaCoCo provjera praga.
+#      Ako klase/metode/linije/grananja padnu ispod 80 %, ili ijedan test padne, pipeline pada.
+#   2. objavljuje HTML izvještaj pokrivenosti i izvještaj testova kao artefakte (i kad build padne)
+#   3. upisuje sažetak pokrivenosti na stranicu pokretanja
+#
+# HTML izvještaj za obranu: Actions -> odabrani run -> Artifacts -> "backend-coverage-html" -> index.html
 name: CI
 on:
   pull_request:
   push:
     branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: ubuntu-latest      
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -14,4 +28,41 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
-      - run: ./gradlew build
+
+      - name: Build, testovi i provjera pokrivenosti (prag 80 %)
+        run: ./gradlew build
+
+      - name: Sažetak pokrivenosti
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import os, xml.etree.ElementTree as ET
+          path = "build/reports/jacoco/test/jacocoTestReport.xml"
+          if not os.path.exists(path):
+              raise SystemExit(0)
+          names = {"CLASS": "Klase", "METHOD": "Metode", "LINE": "Linije", "BRANCH": "Grananja"}
+          print("## Pokrivenost backenda\n\n| Metrika | Pokrivenost | Pokriveno / ukupno |\n|---|---|---|")
+          for c in ET.parse(path).getroot().findall("counter"):
+              if c.get("type") in names:
+                  covered, missed = int(c.get("covered")), int(c.get("missed"))
+                  total = covered + missed
+                  print(f"| {names[c.get('type')]} | {covered / total * 100:.1f} % | {covered} / {total} |")
+          PY
+
+      - name: Objavi HTML izvještaj pokrivenosti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-html
+          path: build/reports/jacoco/test/html
+          if-no-files-found: ignore
+
+      - name: Objavi izvještaj testova
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-report
+          path: |
+            build/reports/tests/test
+            build/test-results/test
+          if-no-files-found: ignore

@@ -18,7 +18,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 
 /*
  * ======================================================================================
- * OBRAZAC: Factory Method (Creational)
+ * OBRAZAC: Factory Method (Creational)                            [Developer 1 - Auth]
  * ======================================================================================
  *
  * PROBLEM
@@ -87,7 +87,14 @@ public abstract class ProviderIdTokenVerifier {
 
     /** Zajednička gradnja decodera (RS256 + provjera vremena, issuera i audiencea). */
     protected static JwtDecoder buildDecoder(String jwksUri, Set<String> issuers, Set<String> audiences) {
-        NimbusJwtDecoder nimbus = NimbusJwtDecoder.withJwkSetUri(jwksUri).build();
+        return withValidators(NimbusJwtDecoder.withJwkSetUri(jwksUri).build(), issuers, audiences);
+    }
+
+    /**
+     * Dodaje provjere (vrijeme, issuer, audience) na zadani decoder. Izdvojeno iz buildDecoder() da se
+     * validacija može testirati bez mreže: test preda decoder s lokalnim ključem umjesto Googleova JWKS-a.
+     */
+    protected static JwtDecoder withValidators(NimbusJwtDecoder nimbus, Set<String> issuers, Set<String> audiences) {
         OAuth2TokenValidator<Jwt> issuerValidator = jwt -> {
             String iss = jwt.getClaimAsString("iss");
             return iss != null && issuers.contains(iss) ? OAuth2TokenValidatorResult.success()

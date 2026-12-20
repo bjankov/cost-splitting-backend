@@ -8,7 +8,7 @@ import hr.algebra.costsplittingbackend.split.model.SplitRequest;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Builder: gradi isti objekt kao konstruktor i ne zaobilazi validaciju. */
+/** Builder (Developer 2): gradi isti objekt kao konstruktor i ne zaobilazi validaciju. */
 class SplitRequestBuilderTest {
 
     private static UUID id(int n) { return new UUID(0, n); }

@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
- * REST API troškova.
+ * REST API troškova (Developer 3).
  *
  *  POST  /api/groups/{groupId}/expenses  -> 201, nova SKICA (Composite stablo iz "items")
  *  GET   /api/groups/{groupId}/expenses  -> svi troškovi grupe

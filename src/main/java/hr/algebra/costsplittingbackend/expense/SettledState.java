@@ -3,7 +3,7 @@ package hr.algebra.costsplittingbackend.expense;
 import hr.algebra.costsplittingbackend.split.SplitCalculator;
 
 /*
- * OBRAZAC: State - ConcreteState "PODMIREN"
+ * OBRAZAC: State - ConcreteState "PODMIREN"                       [Developer 3 - Troškovi]
  *
  * Konačno stanje: nijedna operacija nije dopuštena, a trošak više ne ulazi u salda.
  * Vidi {@link ExpenseState}.
