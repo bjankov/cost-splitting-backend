@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Podsustavi fasade: BalanceCalculator i DebtSimplifier. */
+/** Podsustavi fasade (Developer 4): BalanceCalculator i DebtSimplifier. */
 class SettlementTest {
 
     private static final UUID GROUP = new UUID(1, 1);

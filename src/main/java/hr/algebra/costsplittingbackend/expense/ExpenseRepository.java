@@ -14,7 +14,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 /*
- * Pristup bazi za troškove. Mapira izmedu tablica (expenses, expense_items,
+ * Pristup bazi za troškove (Developer 3). Mapira izmedu tablica (expenses, expense_items,
  * expense_shares) i domenskog objekta {@link Expense}, uključujući pretvorbu ravnih redaka
  * stavki u Composite stablo (BillCategory.fromItems) i status u State objekt (Expense.restore).
  *

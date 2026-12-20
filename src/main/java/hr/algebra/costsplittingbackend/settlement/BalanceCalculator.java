@@ -10,7 +10,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 /*
- * Podsustav za SettlementFacade: računa NETO SALDO svakog člana.
+ * Podsustav za SettlementFacade (Developer 4): računa NETO SALDO svakog člana.
  *
  *   saldo > 0  : grupa duguje toj osobi (platila je više nego što je njezin udio)
  *   saldo < 0  : osoba duguje grupi

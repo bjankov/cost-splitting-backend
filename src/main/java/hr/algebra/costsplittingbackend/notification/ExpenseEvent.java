@@ -3,7 +3,7 @@ package hr.algebra.costsplittingbackend.notification;
 import java.util.UUID;
 
 /*
- * Događaj o kojem se obavještavaju promatrači (obrazac Observer).
+ * Događaj o kojem se obavještavaju promatrači (obrazac Observer, [Developer 4]).
  *
  * Nepromjenjiv record koji nosi SVE što promatrači trebaju (tko, što, u kojoj grupi, koliko),
  * tako da im ne treba pristup bazi ni ExpenseServiceu. To je ključno za slabu povezanost:

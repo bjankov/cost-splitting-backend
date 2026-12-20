@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /*
- * KLIJENT obrasca Abstract Factory
+ * KLIJENT obrasca Abstract Factory                               [Developer 4 - Obavijesti]
  *
  * Radi isključivo s apstrakcijama (NotificationFactory, MessageFormatter, NotificationSender)
  * i ne zna ni jednu konkretnu klasu kanala. Za svaki UKLJUČENI kanal uzme njegovu tvornicu,

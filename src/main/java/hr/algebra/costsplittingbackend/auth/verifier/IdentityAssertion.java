@@ -2,7 +2,7 @@ package hr.algebra.costsplittingbackend.auth.verifier;
 
 /*
  * ======================================================================================
- * OBRAZAC: Adapter (Structural)  --  CILJNO SUČELJE (Target)
+ * OBRAZAC: Adapter (Structural)  --  CILJNO SUČELJE (Target)      [Developer 1 - Auth]
  * ======================================================================================
  *
  * ULOGA U OBRASCU: "Target" = sučelje koje NAŠA aplikacija očekuje, neovisno o tome tko

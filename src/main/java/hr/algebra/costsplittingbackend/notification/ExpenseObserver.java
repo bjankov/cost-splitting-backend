@@ -2,7 +2,7 @@ package hr.algebra.costsplittingbackend.notification;
 
 /*
  * ======================================================================================
- * OBRAZAC: Observer (Behavioral)  -  sučelje promatrača
+ * OBRAZAC: Observer (Behavioral)  -  sučelje promatrača          [Developer 4 - Obavijesti]
  * ======================================================================================
  *
  * PROBLEM

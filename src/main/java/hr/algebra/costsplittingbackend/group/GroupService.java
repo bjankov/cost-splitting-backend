@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /*
- * Poslovna logika grupa.
+ * Poslovna logika grupa (Developer 3).
  *
  * Ovo je i "sigurnosna vrata" za ostale module: requireMember() koriste ExpenseService,
  * SettlementFacade i NotificationObserver. Svaki pristup grupi ide kroz provjeru članstva,

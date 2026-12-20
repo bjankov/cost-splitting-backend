@@ -7,7 +7,7 @@ import hr.algebra.costsplittingbackend.user.User;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Template Method - ConcreteClass "društvena mreža"
+ * OBRAZAC: Template Method - ConcreteClass "društvena mreža"     [Developer 1 - Auth]
  *
  * Implementira samo korak authenticate(): delegira postojećem OAuthService koji provjeri ID
  * token (IdTokenVerifier -> Factory Method + Adapter) i pronađe ili poveže korisnika.

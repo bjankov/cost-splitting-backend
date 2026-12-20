@@ -11,7 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Template Method - ConcreteClass "lozinka"
+ * OBRAZAC: Template Method - ConcreteClass "lozinka"             [Developer 1 - Auth]
  *
  * Implementira samo korak authenticate(): pronađi korisnika po emailu ili telefonu i provjeri
  * lozinku. Kod je preseljen iz AuthService.login() bez promjene ponašanja.

@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /*
- * Orkestracija životnog ciklusa troška. Ovdje se povezuju moduli:
+ * Orkestracija životnog ciklusa troška (Developer 3). Ovdje se povezuju moduli:
  *
  *   GroupService           provjera članstva (autorizacija)
  *   SplitCalculator        izračun podjele (modul Developera 2; zbog @Primary to je

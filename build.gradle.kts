@@ -2,6 +2,7 @@ plugins {
     java
     id("org.springframework.boot") version "4.1.1"
     id("io.spring.dependency-management") version "1.1.7"
+    jacoco
 }
 
 group = "hr.algebra"
@@ -69,4 +70,59 @@ tasks.withType<Test> {
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
+}
+
+// ---------------------------------------------------------------------------------------------
+// POKRIVENOST KODA (projektni zadatak: >= 80 % klasa, metoda, linija i grananja)
+//
+//  ./gradlew test                       -> pokrene testove; nakon njih automatski nastane JaCoCo izvještaj
+//  ./gradlew build                      -> testovi + PROVJERA PRAGA; ispod 80 % build pada (CI također)
+//
+//  HTML izvještaj (za obranu):  build/reports/jacoco/test/html/index.html
+//  XML izvještaj (za alate/CI): build/reports/jacoco/test/jacocoTestReport.xml
+//  Izvještaj testova (Gradle):  build/reports/tests/test/index.html
+//  JUnit XML rezultati:         build/test-results/test/*.xml
+//
+// Izuzeta je samo klasa koja pokreće aplikaciju (main metoda, bez logike) i testna klasa za lokalni razvoj.
+// ---------------------------------------------------------------------------------------------
+jacoco {
+    toolVersion = "0.8.14" // prva verzija s podrškom za Java 25 bytecode
+}
+
+val coverageExcludes = listOf("**/CostSplittingBackendApplication*")
+
+tasks.test {
+    finalizedBy(tasks.jacocoTestReport) // izvještaj se uvijek generira nakon testova
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+    }
+    classDirectories.setFrom(files(classDirectories.files.map { fileTree(it) { exclude(coverageExcludes) } }))
+}
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    classDirectories.setFrom(files(classDirectories.files.map { fileTree(it) { exclude(coverageExcludes) } }))
+    violationRules {
+        // Četiri metrike traženi u zadatku, svaka mora biti >= 80 %.
+        for (metric in listOf("CLASS", "METHOD", "LINE", "BRANCH")) {
+            rule {
+                element = "BUNDLE"
+                limit {
+                    counter = metric
+                    value = "COVEREDRATIO"
+                    minimum = "0.80".toBigDecimal()
+                }
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
 }

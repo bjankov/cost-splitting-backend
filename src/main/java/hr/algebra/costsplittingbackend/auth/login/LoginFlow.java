@@ -10,7 +10,7 @@ import org.springframework.http.HttpStatus;
 
 /*
  * ======================================================================================
- * OBRAZAC: Template Method (Behavioral)
+ * OBRAZAC: Template Method (Behavioral)                           [Developer 1 - Auth]
  * ======================================================================================
  *
  * PROBLEM

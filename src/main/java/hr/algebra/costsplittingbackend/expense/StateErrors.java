@@ -4,7 +4,7 @@ import hr.algebra.costsplittingbackend.common.ApiException;
 import org.springframework.http.HttpStatus;
 
 /*
- * Pomoćna klasa za State obrazac: jedno mjesto za nedopuštene prijelaze,
+ * Pomoćna klasa za State obrazac (Developer 3): jedno mjesto za nedopuštene prijelaze,
  * da svako stanje ne ponavlja isti ApiException (409 CONFLICT, kod INVALID_EXPENSE_STATE).
  */
 final class StateErrors {

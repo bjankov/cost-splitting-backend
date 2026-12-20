@@ -4,7 +4,7 @@ import hr.algebra.costsplittingbackend.split.SplitCalculator;
 
 /*
  * ======================================================================================
- * OBRAZAC: State (Behavioral)  -  sučelje stanja
+ * OBRAZAC: State (Behavioral)  -  sučelje stanja                  [Developer 3 - Troškovi]
  * ======================================================================================
  *
  * PROBLEM

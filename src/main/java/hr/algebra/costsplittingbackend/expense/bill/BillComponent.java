@@ -5,7 +5,7 @@ import java.util.List;
 
 /*
  * ======================================================================================
- * OBRAZAC: Composite (Structural)  -  zajednička komponenta
+ * OBRAZAC: Composite (Structural)  -  zajednička komponenta       [Developer 3 - Troškovi]
  * ======================================================================================
  *
  * PROBLEM

@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Observer - ConcreteObserver #1 (obavijesti)
+ * OBRAZAC: Observer - ConcreteObserver #1 (obavijesti)           [Developer 4 - Obavijesti]
  *
  * Reagira na svaki ExpenseEvent: dohvati članove grupe, pretvori ih u primatelje i preda
  * {@link NotificationDispatcher}u koji ih šalje kroz uključene kanale (Abstract Factory).

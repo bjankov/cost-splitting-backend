@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /*
- * OBRAZAC: Composite - ČVOR (Composite)
+ * OBRAZAC: Composite - ČVOR (Composite)                           [Developer 3 - Troškovi]
  * OBRAZAC: Prototype - duboka kopija stabla
  *
  * Čvor koji drži djecu (druge čvorove ili stavke). Korijen računa je također BillCategory.

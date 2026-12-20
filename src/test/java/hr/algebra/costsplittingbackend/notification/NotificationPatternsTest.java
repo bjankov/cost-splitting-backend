@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Observer i Abstract Factory bez Springa. */
+/** Observer i Abstract Factory (Developer 4) bez Springa. */
 class NotificationPatternsTest {
 
     private static final UUID GROUP = new UUID(1, 1);

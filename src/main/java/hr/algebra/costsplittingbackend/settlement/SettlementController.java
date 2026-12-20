@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
- * REST API salda. Controller je namjerno tanak: ovisi samo o
+ * REST API salda (Developer 4). Controller je namjerno tanak: ovisi samo o
  * {@link SettlementFacade} (obrazac Facade), ne o podsustavima.
  *
  *  GET  /api/groups/{groupId}/settlement             -> salda i predložene uplate

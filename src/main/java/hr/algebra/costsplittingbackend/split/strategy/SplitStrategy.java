@@ -9,7 +9,7 @@ import hr.algebra.costsplittingbackend.split.model.SplitRequest;
 import java.util.List;
 
 /**
- * IZMJENA POSTOJEĆE KLASE
+ * IZMJENA POSTOJEĆE KLASE (Developer 2 - Split)  -  SAMO ZAMIJENI KOMENTAR; kod ostaje isti.
  *
  * ======================================================================================
  * OBRAZAC: Strategy (Behavioral)  -  već implementiran, ovdje samo dokumentiran

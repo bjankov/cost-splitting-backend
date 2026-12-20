@@ -15,7 +15,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Abstract Factory - ConcreteFactory "EMAIL"
+ * OBRAZAC: Abstract Factory - ConcreteFactory "EMAIL"            [Developer 4 - Obavijesti]
  *
  * Proizvodi obitelj za email: formalan tekst s pozdravom (formatter) i slanje preko Spring
  * JavaMailSendera (sender). Vidi {@link NotificationFactory}.

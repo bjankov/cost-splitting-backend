@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 /*
- * Ulazni DTO za POST /api/split/calculate.
+ * Ulazni DTO za POST /api/split/calculate (Developer 2 - Split).
  * Samo oblik JSON-a i osnovna validacija (Bean Validation). Pravila podjele provjerava
  * domena (SplitRequest + strategije), a ne DTO. Domenu ne puštamo da ovisi o HTTP sloju.
  *

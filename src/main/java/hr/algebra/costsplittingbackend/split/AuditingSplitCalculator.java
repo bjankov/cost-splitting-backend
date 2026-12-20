@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 /*
  * ======================================================================================
- * OBRAZAC: Decorator (Structural)
+ * OBRAZAC: Decorator (Structural)                                  [Developer 2 - Split]
  * ======================================================================================
  *
  * PROBLEM

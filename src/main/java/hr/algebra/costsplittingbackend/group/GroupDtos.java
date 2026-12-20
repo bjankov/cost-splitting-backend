@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 /*
- * DTO-ovi grupa, skupljeni u jednu datoteku jer su sitni.
+ * DTO-ovi grupa (Developer 3), skupljeni u jednu datoteku jer su sitni.
  * Zašto DTO, a ne izravno ExpenseGroup: oblik API-ja ne smije ovisiti o internom modelu.
  */
 public final class GroupDtos {

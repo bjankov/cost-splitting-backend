@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.oauth2.jwt.Jwt;
 
-/** Adapter: razlike u claimovima Googlea i Applea nestaju iza IdentityAssertion. */
+/** Adapter (Developer 1): razlike u claimovima Googlea i Applea nestaju iza IdentityAssertion. */
 class JwtIdentityAdapterTest {
 
     private static Jwt jwt(Object emailVerified) {

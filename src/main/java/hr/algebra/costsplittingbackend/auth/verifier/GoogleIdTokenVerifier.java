@@ -7,7 +7,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.stereotype.Component;
 
 /*
- * OBRAZAC: Factory Method - ConcreteCreator za Google
+ * OBRAZAC: Factory Method - ConcreteCreator za Google   [Developer 1 - Auth]
  *
  * Jedina odgovornost: znati KAKO se gradi decoder za Google (JWKS adresa, dopušteni
  * issueri, naši Google client ID-evi iz konfiguracije). Sve ostalo nasljeđuje od

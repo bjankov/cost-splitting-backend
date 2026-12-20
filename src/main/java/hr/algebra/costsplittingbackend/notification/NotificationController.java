@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
- * REST API in-app obavijesti.
+ * REST API in-app obavijesti (Developer 4).
  *  GET  /api/notifications           -> zadnjih 50 obavijesti prijavljenog korisnika
  *  POST /api/notifications/{id}/read -> 204; 404 ako obavijest ne postoji ili nije njegova
  */
